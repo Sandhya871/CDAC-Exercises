@@ -1,0 +1,1091 @@
+If we have only one column - uni-variant analysis  - sum()/max()/min()/avg()/
+If we have 2 cols          - bi-variant analysis   - cor-rel()/var()/covar()/std()
+If we have >2 cols         - multi-variant analysis
+
+Diff phases of Data Analytics:-
+===============================
+1) Descriptive
+2) Diagonstic
+3) Predictive
+4) Prespec
+
+Bi-variant analysis :-
+======================
+>> Co-Relation	
+>> value will be between -1 to 1			
+>> -1	STRONG negative co-relation
+>>  1	STRONG positive co-relation
+>>  0	WEAK   near by to zero
+
+Example for +ve co-relation:-
+==============================
+Manasa		
+salary	spending					
+25000	5000		cor-rel	0.996398576			
+45000	6000		result	STRONG	POSITIVE		
+65000	7500		salary 	INDEPENDENT 			
+75000	8500		spending	DEPDENDENT			
+85000	9000		Type	Linear			
+100000	10000						
+	
+Example for -ve co-relation:-
+=============================								
+Sandhya	Walking						
+Age     kms
+20	6		cor-rel	-0.991240707			
+25	5		result	STRONG	NEGATIVE		
+30	3		INDEP	Age			
+35	2		DEPE	walk			
+40	1		Type	Linear			
+									
+
+Example for there is no co-relation:-
+======================================
+Aishwarya							
+Day	Chappati
+1	6		correl	-0.014406271			
+2	1						
+3	0		result	NO RELATION			
+4	10		Type	Non-Linear 			
+5	4						
+6	2						
+
+
+
+                              sklearn
+                                 |
+       ------------------------------------------------------------
+      |                         |             |                    |
+     linear_model             metrics     model_selection        preprocessing
+      |                         |             |                    |
+     -LinearRegression        r2_score    train_test_split()     OnehotEncoder
+     -LogisticRegression
+     -PolynominalRegression
+     -Lasoo
+     -Ridge
+     -ElastiNet
+           
+
+LinearRegression using sklearn library:-
+=========================================
+from sklearn.linear_model import LinearRegression
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# load the data
+df = pd.read_csv("Data.csv")
+
+# display the data - top 10 rows
+df.head()
+
+# display the data type
+df.info()
+
+# FEature engg - choose feature column & target column
+x = df["x"]
+y = df["y"]
+
+# build the model
+model = LinearRegression()
+
+# train the model - np.array().reshape(-1,1) only fo SLR  
+model.fit(np.array(x).reshape(-1,1), y) 
+
+# predict for 7 and 12
+yhat = model.predict([[7,12]])
+print(yhat)
+
+
+=============================================================================
+Compare python with numpy:-
+===========================
+Given:-
+=======
+nums = [1,2,3,4,5,6]
+
+Expected:-
+==========
+res = [1,4,9,16,25,36]
+
+solve it within python:-
+------------------------
+res = []
+for num in nums:
+  res.append(num*num)
+print(res)
+
+solve it with numpy :-
+-----------------------
+import numpy as np
+
+nums = np.array([1,2,3,4,5])
+res = num*num
+print(res)
+
+
+============================================================================
+class Account:
+    def __init__(self,name,type,balance):
+        self.name = name
+        self.type = type
+        self.balance = balance
+    def check_balance(self):
+        print("BAlance = ",self.balance) 
+    def withdraw(self,amt):
+        self.balance = self.balanace - amt
+    def deposit(self,amt):
+        self.balance = self.balanace + amt
+
+
+#step1 create an object
+acc1 = Account(name="manasa", type="sb", balance=75000)
+acc2 = Account(name="akshaya",type="sb", balance=125000)
+
+#step2 message passing - call the methods
+acc1.check_balance()  # balance = 75000
+
+#step3 withdraw money
+acc1.withdraw(5000)
+acc1.check_balance()  # balance = 70k
+
+#step4 deposit money
+acc1.deposit(10000)   
+acc1.check_balance()  # balance = 80k
+
+acc2.withdraw(500)   
+acc2.check_balance()   # balance = 124500
+
+
+
+============================================================================
+Lab1:-
+=======
+you have to implement linear regression
+using numpy
+
+lab1 solution:-
+================
+import numpy as np
+
+x = np.array([1,2,3,4,5])
+y = np.array([1.2,1.8,2.6,3.2,3.8])
+
+xbar = x.mean()
+ybar = y.mean()
+xybar = (x*y).mean()
+xsqbar= (x*x).mean()
+a1 = ((xybar) - (xbar*ybar)) / ((xsqbar) - (xbar*xbar))
+a0 = ybar - a1 * xbar
+print("Coeff = ",a1)
+print("Inter = ",a0)
+
+# if x=7 what is the value of y= ?
+x1=7
+yhat = a0 + a1*x1
+print(yhat)
+
+# if x=12 what is the value of y= ?
+x1=12
+yhat = a0 + a1*x1
+print(yhat)
+
+
+Lab2:-
+=======
+repeate using sklearn
+
+lab2 solution:-
+---------------
+from sklearn.linear_model import LinearRegression
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# load the data
+df = pd.read_csv("Data.csv")
+
+# display the data - top 10 rows
+df.head()
+
+# display the data type
+df.info()
+
+# FEature engg - choose feature & target
+x = df["x"]
+y = df["y"]
+
+# build the model
+model = LinearRegression()
+
+# train the model - only fo SLR  
+model.fit(np.array(x).reshape(-1,1), y) 
+
+# predict for 7 and 12
+yhat = model.predict([[7,12]])
+print(yhat)
+
+
+
+Lab3:-
+======
+using classes build LR class
+
+x = [1,2,3,4,5]
+y = [.....]
+model = Linear_Regression(coeff=0,intercept=0)
+model.fit(x,y)
+model.predict(7)  # ?
+model.predict(12) # ?
+
+class name = Linear_Regression
+datamember = coeff and intercept
+methods    = def __init__()
+             def fit()
+             def predict()
+
+import numpy as np
+
+class Linear_Regression:
+    def __init__(self,coeff, intercept):
+        self.coeff = coeff
+        self.intercept = intercept
+    def fit(self,x,y):
+        xbar = x.mean()
+        ybar = y.mean()
+        xybar = (x*y).mean()
+        xsqbar= (x*x).mean()
+        self.coeff     = ((xybar) - (xbar*ybar)) / ((xsqbar) - (xbar*xbar))
+        self.intercept = ybar - self.coeff * xbar
+    def predict(self, x):
+        yhat = self.intercept + self.coeff * x
+        return yhat          
+    
+
+x = np.array([1,2,3,4,5])
+y = np.array([1.2,1.8,2.6,3.2,3.8])
+model = Linear_Regression(coeff=0,intercept=0)
+model.fit(x,y)
+print("YHAT = ",model.predict(7))
+print("YHAT = ",model.predict(12))
+
+
+How to evaluate a model ?
+==========================
+>> train_test_split
+>> we will divide the data into 2 parts
+   first part is called as Training data set
+   second part is called as Testing data set
+
+from sklearn.model_selection import train_test_split
+import pandas as pd
+
+# assume we have 1000 rows
+x = df["salary"]
+y = df["spedning"]
+
+x_train,x_test, y_train,y_test = 
+                         train_test_split(x,y, train_size=0.75,random_state=42)
+
+#train dataset = 750 rows   = seen data
+#test dataset  = 250 rows   = unseen data
+
+model = LinearRegression()
+model.fit(x_train, y_train)  # train the model with training data set
+
+# display the training & Testing score 
+print("Model trng score = ",model.score(x_train,y_train))
+print("Model test score = ",model.score(x_test,y_test))
+
+# model evaluate
+yhat = model.predict(x_test)  
+
+
+Note: Error are also called as "Residuals"
+
+
+A good model should have 
+
+A) low MAE
+B) high MAE
+C) zero MAE
+D) -ve MAE
+
+Mean Absolute Error 
+Mean Square Error 
+
+to find the efficiency of a linear regression model 
+
+r2_score = between 0 to 1
+
+
+RSS = sum((yi - ymean)^2 )
+TSS = sum((yi - yhat)^2) 
+
+r2_Score = 1 - RSS/TSS
+
+Lab21:-
+========
+Filename = "data21.csv"
+for a given data find the  
+MAE
+MSE
+RSS
+TSS
+r2_Score
+
+do it using numpy & then very it inbuilt 
+
+solution for lab21:-
+---------------------
+from sklearn.linear_model import LinearRegression
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import r2_score
+from sklearn.metrics import mean_squared_error,mean_absolute_error
+
+df=pd.read_csv(r"C:\Users\vijay\Desktop\data21.csv")
+df
+sns.heatmap(df.corr(),annot=True)
+sns.pairplot(df)
+
+x = df["salary"]
+y = df["spend"]
+x_train,x_test,y_train,y_test = train_test_split(x,y,train_size = 0.75,
+                                                 random_state = 42)
+model=LinearRegression()
+model.fit(np.array(x_train).reshape(-1,1),y_train)
+
+
+model.score(np.array(x_train).reshape(-1,1),y_train)
+model.score(np.array(x_test).reshape(-1,1),y_test)
+
+yhat=model.predict(np.array(x_test).reshape(-1,1))
+result = y_test-yhat
+MSE=(result*result).mean()
+print("MSE = ",MSE)
+
+MAE = abs(result).mean()
+print("MAE = ",MAE)
+
+RSS = sum((y_test - yhat) ** 2)
+RSS
+
+TSS = sum((y_test - y.mean()) ** 2)
+TSS
+
+r2 = 1-(RSS/TSS)
+r2
+
+mean_squared_error(y_test, yhat)
+mean_absolute_error(y_test, yhat)
+
+r2_score(y_test,yhat)
+
+plt.scatter(x_train,y_train)
+plt.plot(x_train, model.intercept_+model.coef_*x_train, color="red")
+
+Lab22:-
+=======
+Filename = "data22.csv"
+Multi Linear Regression
+
+ how many feature = more than one
+ how many target  = one 
+
+repeat the same process & do it with inbuilt library(i.e sklearn)
+
+step1 : import all the libs
+step2 : load the dataset into the dataframe
+step3 : heat map
+step4 : pairplot
+step5 : choose feature & target
+step6 : divide the data into 2 parts
+step7 : build the model
+step8 : train the model
+step9 : model.score(x_train,y_train)
+        model.score(x_test, y_test)
+step10: find yhat
+step11: display MAE & MSE
+step12: display r2_Score
+
+
+====================================================================
+ridge  =  reduces certian coe-efficients weight
+lasso  =  zeros certain coe-efficients weight
+elastic = combination both ridge & lasso
+
+
+====================================================================
+What is Hyper parameter tuning:-
+================================
+Hyperparameter tuning is the process of finding the best configuration 
+of external settings (like learning rate or tree depth) that control 
+how a machine learning model learns. 
+
+Proper tuning boosts 
+   >>prediction accuracy
+   >>prevents overfitting
+   >>helps the algorithm generalize well to new data
+
+Common Tuning Methods
+ >> Grid Search: Tests every single combination in a set list. It is thorough, but very slow.
+ >> Random Search: Picks random combinations from a defined range. It is faster and often works just as well.
+ >> Bayesian Optimization: Uses past results to intelligently guess and test the next best settings.
+
+
+=============================================================================
+key take away:-
+===============
+1) Simple Linear Regression
+2) Multi Linear Regression
+3) Polynomial Regression
+
+4) model evaluation
+5) evaluation metrics
+6) regularization
+7) tuning
+
+
+=============================================================================
+F1,F2,F3,F4,Target
+10,20,30,40,126
+40,50,60,70,185
+70,80,90,25,135
+12,43,23,54,225
+
+ML Algo = Regression
+
+F1,F2,F3,F4,Target
+10,20,30,40,yes
+40,50,60,70,no
+70,80,90,25,yes
+12,43,23,54,yes
+
+ML Algo = Classification
+
+
+
+Dataset1:-
+===========
+locality,main,floors,size,price
+city,yes,4,2400, 2cr
+village,no,1,1500, 25L
+
+Data Analysis
+Feature =  locality,main,floors,size 
+Target  =  price
+ML Algorithm = Regression/Classification/Clustering ?  = Regression
+
+
+
+Dataset1:-
+===========
+name,gender,education,cgpa,status
+arun,male,BE,10, selected
+giri,male,BSE,8, not selected
+
+
+
+Data Analysis
+Feature =  gender, educ, cgpa 
+Target  =  status
+ML Algorithm = Regression/Classification/Clustering ?  = Classification
+
+
+
+if the target is  binary
+              is  1,2,3
+              is  1,2,3,4
+
+if the target is continous number
+
+
+classification:-
+=================
+   1) Binary Classifiers       - LogisticRegression
+   2) Multi-class Classifiers  - SVM, KNN, DTree, RF
+
+
+evaluation metrics for classification ?
+
+confusion matrix
+sens       - class-A
+spec
+precision
+f1-score
+accuracy   - overall 
+
+
+Ground Truth/Actual   = [1,1,1,1,0,1,0,0,0,0]
+Predicted/yhat/ypred  = [1,1,1,0,0,0,0,0,0,0]
+
+
+TP = ? = 3
+FP = ? = 2
+TN = ? = 5
+FN = ? = 0
+
+
+
+
+
+Lab31:-
+========
+for lab22.csv
+
+this report at the last
+try ridge, lasso, elastinet
+
+                 trngscore  testscore   r2
+   ridge          99.00     71.00       71.00
+   lasso             ?          ?        ?
+   elasticnet        ?          ?        ?
+
+
+Lab32:-
+=======
+ Implement the Hyper parameter tuning for the lab31
+
+
+Lab33:-
+========
+ log reg
+
+lab72.csv:-
+-----------
+name	company	city	salary	own	married	buy
+rithik	oracle	chn	85000	no	no	yes
+charan	accent	blr	95000	no	no	yes
+asif	cdac	pune	55000	yes	yes	no
+arun	info	blr	85000	no	no	yes	
+hari	wipro	mum	75000	no	no	yes
+guru	cisco	del	65000	no	no	no
+manu	sony	tvm	55000	yes	yes	no
+raghu	oracle	hyd	70000	no	no	yes
+ritu	hp	mys	85000	no	no	yes
+paru	ltm	del	90000	no	no	yes
+jitu	ibm	mum	96000	no	no 	yes
+dinu	sap	pune	80000	yes	yes	no
+elan	ariba	jpr	66000	yes	yes 	no
+kala	ctg	gur	45000	no	no	no
+kirti	socgen	noida	65000	no	no	yes
+venu	boa	del	70000	yes	no	no
+renu	bank	blr	75000	yes	yes	no
+mala	svr	mum	85000	no	no	yes
+geet	rns	blr	90000	no	no	yes
+jeet	fb	del	80000	no	yes 	yes
+
+
+=============================================================================
+
+df
+name   discuss  study  screen revision  marks
+
+x = df[["discuss", "study", "Screen", "revision"]]
+y = df["marks"]
+
+model = LR()
+model.fit(x,y)
+
+print(model.coeff_) # weights
+ 
+w = [1.56, 10.5, -4.5, 2.5]    1 x 4
+x = [1   , 8   , 1   , 3.5]    1 x 4
+
+
+w1x1 + w2x2 + w3x3 + w4x4 + w0 = 0
+
+
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn import svm
+
+# linear data
+X = np.array([1, 5, 1.5, 8, 1, 9, 7, 8.7, 2.3, 5.5, 7.7, 6.1])
+y = np.array([2, 8, 1.8, 8, 0.6, 11, 10, 9.4, 4, 3, 8.8, 7.5])
+
+# show unclassified data
+plt.scatter(X, y)
+plt.show()
+
+# shaping data for training the model
+training_X = np.vstack((X, y)).T
+training_y = [0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1]
+
+# define the model
+clf = svm.SVC(kernel='linear', C=1.0)
+
+# train the model
+clf.fit(training_X, training_y)
+# get the weight values for the linear equation from the trained SVM model
+w = clf.coef_[0]
+
+# get the y-offset for the linear equation
+a = -w[0] / w[1]
+
+# make the x-axis space for the data points
+XX = np.linspace(0, 13)
+
+# get the y-values to plot the decision boundary
+yy = a * XX - clf.intercept_[0] / w[1]
+
+# plot the decision boundary
+plt.plot(XX, yy, 'k-')
+
+# show the plot visually
+plt.scatter(training_X[:, 0], training_X[:, 1], c=training_y)
+plt.legend()
+plt.show()
+
+
+
+
+===============================================================================
+Ensemble
+
+1) Voting    -  majority wins          - collection of diff type of ML models 
+2) Bagging   -  bootstrap aggrergator  - collection of DTrees  
+3) Boosting  -                         - collection of DTrees
+4) Stacking  -                         - ?
+
+
+===============================================================================
+
+1) LinearRegression  - from sklearn.linear_model import LinearRegression
+     model = LinearRegression()
+
+2) LogisticRegression- from sklearn.linear_model import LogisticRegression
+     model = LogisticRegression()
+
+3) Support Vector Classifier - from sklearn.svm import SVC
+     model = SVC(kernel="linear", C=1)
+     model = SVC(kernel="rbf", C=1)
+     model = SVC(kernel="polynomial", C=1)
+
+4) Decision Tree  - from sklearn.tree import DecisionTree
+     model = DecisionTreeClassifier()
+
+5) RandomForest  - from sklearn.ensemble import RandomForestClassifier 
+     model = RandomForestClassifier()
+
+KNN
+NB    - text analysis  - prob
+
+
+
+===================================================================
+f1 f2 f3 f4   target
+               10
+               1000
+               50
+               2500
+algo = regession
+===================================================================
+f1 f2 f3 f4   target
+               yes
+               no
+               may be
+algo = classifier               
+===================================================================
+Example of Un-labelled data
+
+f1 f2 f3 f4
+
+algo = clustering   
+
+
+
+==============================================================================
+
+ML:-
+=====
+>> structured data
+>> we have to perform feature engg
+>> learns linear functions
+
+
+Deep Learning:-    connect human brain
+===============
+1) un-structured data 
+    video,audio,image,text
+2) we don't need any Feature Engg - Automatic Feature Engg
+3) low chances of overfitting & underfitting 
+4) easily learn any non-linear functions
+   also can learn linear functions very fast
+5) challenge - Training
+             - more computing power - GPUs
+
+image size
+
+Grey scale image = 24 x 24 
+
+colour image = 24 x 24 x 3
+
+
+HD =  1024 x 2048
+
+
+Human Brain = Neurons  
+            = Neural Networks
+
+Deep LEarning = Nodes/Perceptrons
+              = Aritifical Neural Networks(ANN)
+
+
+Perceptron  - Binary Classification
+
+whatif multi-classifiation ?
+       complex task 
+
+Multi Layered Perceptrons (MLP):-
+==================================
+1) Input Layer, Hidden Layer, Output Layer
+2) Weights are RAndomly
+3) forward propagation
+   back propagation
+
+4) Deep Learning library  = tensor flow  by google
+                          = pytorch      by facebook
+                          = keras
+                          = theano    
+
+
+
+
+SLP:-
+====
+import numpy as np
+
+# 1. Prepare toy dataset (4 samples, 3 features)
+# The target outputs correspond strictly to the first feature column
+X = np.array([[0, 0, 1],
+              [1, 1, 1],
+              [1, 0, 1],
+              [0, 1, 1]])
+
+Y = np.array([[0], 
+              [1], 
+              [1], 
+              [0]])
+
+# 2. Define activation function and its derivative
+def sigmoid(x):
+    return 1 / (1 + np.exp(-x))
+
+def sigmoid_derivative(x):
+    # x here is expected to be the output of the sigmoid function itself
+    return x * (1 - x)
+
+# 3. Initialize parameters deterministically
+np.random.seed(42)
+input_dim = X.shape[1]  # 3 features
+output_dim = Y.shape[1] # 1 output label
+
+weights = np.random.randn(input_dim, output_dim)
+bias = np.zeros((1, output_dim))
+learning_rate = 0.5
+epochs = 1000
+
+print("Initial Random Weights:\n", weights)
+
+# 4. Training Loop
+for epoch in range(epochs):
+    # --- Forward Propagation ---
+    # Linear step: Z = XW + b
+    Z = np.dot(X, weights) + bias
+    # Activation step: A = f(Z)
+    predictions = sigmoid(Z)
+    
+    # --- Error and Loss Tracking ---
+    # Mean Squared Error Loss calculation
+    loss = np.mean((predictions - Y) ** 2)
+    
+    # --- Backward Propagation ---
+    # Error vector: (A - Y)
+    error = predictions - Y
+    # Gradient of activation: dZ = error * f'(A)
+    d_Z = error * sigmoid_derivative(predictions)
+    
+    # Gradients w.r.t parameters
+    d_weights = np.dot(X.T, d_Z)
+    d_bias = np.sum(d_Z, axis=0, keepdims=True)
+    
+    # --- Parameter Updates ---
+    weights -= learning_rate * d_weights
+    bias -= learning_rate * d_bias
+    
+    # Monitor progress every 200 epochs
+    if epoch % 200 == 0:
+        print(f"Epoch {epoch:4d} | Loss: {loss:.6f}")
+
+print("\nFinal Weights After Training:\n", weights)
+print("Final Bias After Training:\n", bias)
+print("\nPredictions on Training Data:\n", predictions)
+
+
+
+==============================================================================
+PyTorch example:-
+==================
+import torch
+import torch.nn as nn
+import torch.optim as optim
+
+# 1. Prepare dataset (Convert to PyTorch Tensors)
+X = torch.tensor([[0, 0, 1],
+                  [1, 1, 1],
+                  [1, 0, 1],
+                  [0, 1, 1]], dtype=torch.float32)
+
+Y = torch.tensor([[0],  
+                  [1], 
+                  [1], 
+                  [0]], dtype=torch.float32)
+
+# 2. Define Network Architecture
+class SingleLayerNN(nn.Module):
+    def __init__(self, input_dim, output_dim):
+        super(SingleLayerNN, self).__init__()
+        # nn.Linear handles both weights and biases automatically
+        self.linear = nn.Linear(input_dim, output_dim)
+        self.sigmoid = nn.Sigmoid()
+        
+    def forward(self, x):
+        return self.sigmoid(self.linear(x))
+
+# 3. Setup Model, Loss, and Optimizer
+torch.manual_seed(42)  # For reproducibility
+model = SingleLayerNN(input_dim=3, output_dim=1)
+
+criterion = nn.MSELoss()  # Mean Squared Error
+optimizer = optim.SGD(model.parameters(), lr=0.5)
+
+# 4. Training Loop
+epochs = 1000
+for epoch in range(epochs):
+    # Forward Pass
+    predictions = model(X)
+    loss = criterion(predictions, Y)
+    
+    # Backward Pass (Reset gradients, calculate new ones, update weights)
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+    
+    if epoch % 200 == 0:
+        print(f"Epoch {epoch:4d} | Loss: {loss.item():.6f}")
+
+print("\nFinal Predictions:\n", model(X).detach().numpy())
+
+
+
+===============================================================================
+
+import tensorflow as tf
+import numpy as tf_np
+
+# 1. Prepare dataset (TensorFlow accepts NumPy arrays directly)
+X = tf_np.array([[0, 0, 1],
+                 [1, 1, 1],
+                 [1, 0, 1],
+                 [0, 1, 1]], dtype=tf_np.float32)
+
+Y = tf_np.array([[0],
+                 [1],
+                 [1],
+                 [0]], dtype=tf_np.float32)
+
+# 2. Define Network Architecture
+# A single 'Dense' layer with sigmoid activation represents our network
+model = tf.keras.Sequential([
+    tf.keras.layers.Dense(units=1, input_shape=(3,), activation='sigmoid')
+])
+
+# 3. Compile the Model (Specify loss, optimizer, and metrics)
+model.compile(
+    optimizer=tf.keras.optimizers.SGD(learning_rate=0.5),
+    loss='mean_squared_error'
+)
+
+# 4. Train the Model
+# Keras handles the loop internally via the .fit() method
+model.fit(X, Y, epochs=1000, verbose=0)
+
+# Print final evaluations
+loss = model.evaluate(X, Y, verbose=0)
+print(f"Final Loss: {loss:.6f}")
+print("\nFinal Predictions:\n", model.predict(X))
+
+
+
+
+===============================================================================
+Transfer learning
+readily available network
+
+
+CNN  = image classification
+RNN  = text suggestion
+yolo = object detection
+
+gan
+autoencoder  - compress 
+
+
+network with memory = RNN
+
+timeseries forecasting 
+speech analysis   
+text 
+
+1) CNN
+2) RNN
+3) yolo
+4) ANN
+
+
+the colour of the sky is _____
+
+rnn 
+1) next word prediction
+2) time series forecasting
+3) text 
+
+key take away:-
+================
+Perceptrons
+MLP
+ANN 
+how to train the NN= forward pro
+                     back propagation
+CNN
+RNN
+
+Generative AI:-
+===============
+ input                                  ouptut
+ multimodal ------>  Genaimodel -----> Generated
+
+
+Transformers
+AutoEncoder
+VAE
+GAN
+Diffussion model
+
+
+
+Transformer:-
+=============
+
+
+LLM:-
+=======
+>> neural networks trainied on all the pages on internet
+>> trained on wiki pages
+>> trained high computing power
+>> resources
+>> 6 trillion paramters
+>> post-training - fine tuining
+   Mixture of Experts (MOE)
+
+>> Every LLM cut off training date 
+
+
+popular LLM:-
+-------------
+ChatGPT
+copilot
+claude
+gemini
+preplexity
+
+free LLMs:-
+===========
+deepseek
+Qwen
+llama
+
+
+
+
+
+
+
+
+Transformer
+self attention mechanism
+context engg
+prompt engg
+rag
+mcp
+agents
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

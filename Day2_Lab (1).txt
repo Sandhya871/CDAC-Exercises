@@ -1,0 +1,38 @@
+Lab21:-
+========
+Filename = "data21.csv"
+for a given data find the  
+MAE
+MSE
+RSS
+TSS
+r2_Score
+
+do it using numpy & then very it inbuilt 
+
+
+Lab22:-
+=======
+Filename = "data22.csv"
+Multi Linear Regression
+
+ how many feature = more than one
+ how many target  = one 
+
+repeat the same process & do it with inbuilt library(i.e sklearn)
+
+step1 : import all the libs
+step2 : load the dataset into the dataframe
+step3 : heat map
+step4 : pairplot
+step5 : choose feature & target
+step6 : divide the data into 2 parts
+step7 : build the model
+step8 : train the model
+step9 : model.score(x_train,y_train)
+        model.score(x_test, y_test)
+step10: find yhat
+step11: display MAE & MSE
+step12: display r2_Score
+
+

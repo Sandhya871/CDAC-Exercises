@@ -1,0 +1,47 @@
+Lab31:-
+========
+for lab22.csv
+
+this report at the last
+try ridge, lasso, elastinet
+
+                 trngscore  testscore   r2
+   ridge          99.00     71.00       71.00
+   lasso             ?          ?        ?
+   elasticnet        ?          ?        ?
+
+
+Lab32:-
+=======
+ Implement the Hyper parameter tuning for the lab31
+
+
+Lab33:-
+========
+ log reg
+
+lab72.csv:-
+-----------
+name	company	city	salary	own	married	buy
+rithik	oracle	chn	85000	no	no	yes
+charan	accent	blr	95000	no	no	yes
+asif	cdac	pune	55000	yes	yes	no
+arun	info	blr	85000	no	no	yes	
+hari	wipro	mum	75000	no	no	yes
+guru	cisco	del	65000	no	no	no
+manu	sony	tvm	55000	yes	yes	no
+raghu	oracle	hyd	70000	no	no	yes
+ritu	hp	mys	85000	no	no	yes
+paru	ltm	del	90000	no	no	yes
+jitu	ibm	mum	96000	no	no 	yes
+dinu	sap	pune	80000	yes	yes	no
+elan	ariba	jpr	66000	yes	yes 	no
+kala	ctg	gur	45000	no	no	no
+kirti	socgen	noida	65000	no	no	yes
+venu	boa	del	70000	yes	no	no
+renu	bank	blr	75000	yes	yes	no
+mala	svr	mum	85000	no	no	yes
+geet	rns	blr	90000	no	no	yes
+jeet	fb	del	80000	no	yes 	yes
+
+

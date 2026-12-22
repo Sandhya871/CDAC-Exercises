@@ -1,0 +1,98 @@
+# ==============================================================================
+# VIRTUAL ENVIRONMENT & PIP COMMANDS REFERENCE (POWERSHELL / WINDOWS)
+# ==============================================================================
+# NOTE: All commands below are formatted for Windows PowerShell.
+# The only exception is 'cmd /c "rmdir..."' which calls CMD temporarily 
+# to force-delete locked folders when PowerShell's Remove-Item gets stuck.
+#
+# --- CHECK ACTIVE PYTHON VERSION & PATH ---
+# 1. Check Python version:
+#    python --version
+#
+# 2. Check full path of active Python executable:
+#    (Get-Command python).Source
+#
+# 3. List all installed Python versions on system:
+#    py -0 --paths
+#
+# --- SETUP & INSTALLATION ---
+# 1. Create Virtual Environment (Default Python):
+#    py -m venv venv
+#
+#    Create with a SPECIFIC Python Version:
+#    py -3.10 -m venv venv
+#    py -3.11 -m venv venv
+#    & "C:\Path\To\Python\python.exe" -m venv venv
+#
+# 2. Check Virtual Environment Scripts:
+#    Get-ChildItem venv\Scripts
+#
+# 3. Allow Script Execution (PowerShell Session):
+#    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+#
+# 4. Activate Virtual Environment:
+#    .\venv\Scripts\Activate.ps1
+#
+# 5. Upgrade pip & Install Requirements:
+#    python -m pip install --upgrade pip
+#    pip install -r requirements.txt
+#
+# 6. Verify Installed Packages:
+#    pip list
+#
+# 7. Deactivate Environment when done:
+#    deactivate
+#
+# --- CLEANUP & TROUBLESHOOTING (FIX GLITCHES / FORCE DELETE VENV) ---
+# Step 1: Kill Any Running Python Processes
+#    Stop-Process -Name "python", "ipykernel_launcher" -Force -ErrorAction SilentlyContinue
+#
+# Step 2: Unselect the Kernel in VS Code
+#    - If you have any .ipynb notebook open in VS Code, look at the top-right corner.
+#    - Click the kernel name and switch it to your Global Python installation (or close all open notebook tabs in VS Code).
+#
+# Step 3: Delete the venv Directory
+#    Remove-Item -Recurse -Force venv
+#
+# Alternative (if PowerShell still refuses due to file lock):
+#    cmd /c "rmdir /s /q venv"
+#
+# --- GRAPHVIZ & TENSORFLOW ADDITIONAL SETUP ---
+# 1. Install Additional Python Packages:
+#    pip install tensorflow pydotplus
+#
+# 2. Upgrade pip (if a new release is available):
+#    python.exe -m pip install --upgrade pip
+#
+# 3. Install Graphviz system-wide:
+#    winget install Graphviz
+#
+# 4. Add Graphviz to System PATH:
+#    - Copy path: C:\Program Files\Graphviz\bin
+#    - Press Windows Key, type "env", select "Edit the system environment variables".
+#    - Click "Environment Variables..." (bottom right).
+#    - Under System variables (bottom half), select "Path", then click "Edit...".
+#    - Click "New" and paste: C:\Program Files\Graphviz\bin
+#    - Click OK on all three windows to save.
+#
+# 5. Restart VS Code and Verify Graphviz Installation:
+#    In PowerShell / CMD: dot -V
+# ==============================================================================
+
+# Core Data Science & Analytics
+numpy>=1.26.0
+pandas>=2.1.0
+scipy>=1.11.0
+
+# Statistical Modeling & Diagnostics
+statsmodels>=0.14.0
+
+# Visualization
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# Machine Learning & Metrics
+scikit-learn>=1.4.0
+
+# Jupyter Execution Kernel for VS Code
+ipykernel>=6.29.0
